@@ -1,0 +1,66 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crop Recommendation - Decision Tree (30/70 Split)</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Crop Recommendation</h1>
+    <p>This app trains a Decision Tree on the provided dataset using a <strong>30% train / 70% test</strong> split.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="messages">
+          {% for cat, msg in messages %}
+            <div class="msg {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="card">
+      <h2>Model Status</h2>
+      {% if test_accuracy is not none %}
+        <p><strong>Test Accuracy:</strong> {{ '%.4f'|format(test_accuracy) }}</p>
+      {% else %}
+        <p>No trained model yet.</p>
+      {% endif %}
+      {% if class_report %}
+        <details>
+          <summary>Show classification report</summary>
+          <pre>{{ class_report }}</pre>
+        </details>
+      {% endif %}
+      <form method="post">
+        <label for="random_state">Retrain (optional) random_state:</label>
+        <input type="number" name="random_state" id="random_state" placeholder="e.g., 42">
+        <button type="submit">Retrain Model</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Predict a Crop</h2>
+      <form action="{{ url_for('predict') }}" method="post" class="grid">
+        <div class="field"><label for="N">N (Nitrogen)</label><input type="number" step="any" name="N" id="N" required></div>
+        <div class="field"><label for="P">P (Phosphorus)</label><input type="number" step="any" name="P" id="P" required></div>
+        <div class="field"><label for="K">K (Potassium)</label><input type="number" step="any" name="K" id="K" required></div>
+        <div class="field"><label for="temperature">Temperature (°C)</label><input type="number" step="any" name="temperature" id="temperature" required></div>
+        <div class="field"><label for="humidity">Humidity (%)</label><input type="number" step="any" name="humidity" id="humidity" required></div>
+        <div class="field"><label for="ph">pH</label><input type="number" step="any" name="ph" id="ph" required></div>
+        <div class="field"><label for="rainfall">Rainfall (mm)</label><input type="number" step="any" name="rainfall" id="rainfall" required></div>
+        <div class="actions">
+          <button type="submit">Predict</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <p>DecisionTreeClassifier(criterion="entropy") • Train: 30% • Test: 70%</p>
+    </footer>
+  </div>
+</body>
+</html>

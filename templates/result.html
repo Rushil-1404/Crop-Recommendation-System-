@@ -1,0 +1,27 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prediction Result</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Prediction Result</h1>
+    <div class="card">
+      <p><strong>Predicted Crop:</strong> {{ prediction }}</p>
+      <details>
+        <summary>See input values</summary>
+        <ul>
+          {% for name, val in pairs %}
+          <li><strong>{{ name }}:</strong> {{ val }}</li>
+          {% endfor %}
+        </ul>
+      </details>
+      <a href="{{ url_for('index') }}" class="button">Back</a>
+    </div>
+  </div>
+</body>
+</html>
